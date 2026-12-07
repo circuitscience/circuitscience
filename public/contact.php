@@ -176,6 +176,10 @@ $email = filter_var(trim((string) ($_POST['email'] ?? '')), FILTER_VALIDATE_EMAI
 $property = trim((string) ($_POST['property'] ?? ''));
 $contact = trim((string) ($_POST['contact'] ?? ''));
 $details = trim((string) ($_POST['details'] ?? ''));
+$service = $_POST['service'] ?? 'Electrical';
+if (!is_string($service) || !in_array($service, ['Electrical', 'Property maintenance', 'Both'], true)) {
+    finish('error', 'Please select a valid service.');
+}
 $communityRate = ($_POST['community_rate'] ?? '') === 'Yes' ? 'Yes' : 'No';
 $attachments = validateAttachments();
 
@@ -186,6 +190,8 @@ if ($name === '' || strlen($name) > 120 || $phone === '' || strlen($phone) > 40 
 }
 
 try {
+    // Preserve the selected service in existing request records without a schema change.
+    $details = "Service requested: {$service}" . PHP_EOL . PHP_EOL . $details;
     $env = loadEmailEnv(dirname(__DIR__) . '/.env');
 
     $pdo = getPDO();
@@ -222,7 +228,7 @@ try {
     $mailFrom = $env['SMTP_FROM_EMAIL'] ?? 'info@circuitscience.ca';
     $mailFromName = $env['SMTP_FROM_NAME'] ?? 'Circuit Science Website';
     $ccEmail = $env['MAIL_CC_EMAIL'] ?? 'mail@jerrybilous.ca';
-    $subject = "Website estimate request — {$property}";
+    $subject = "Website estimate request — {$property} / {$service}";
     $body = implode(PHP_EOL, [
         "Name: {$name}",
         "Phone: {$phone}",
@@ -256,6 +262,7 @@ try {
         'Here is the summary of your request:',
         "Property type: {$property}",
         "Preferred contact: {$contact}",
+        "Service requested: {$service}",
         "Phone: {$phone}",
         '',
         'If this is an urgent electrical hazard, please call 905-616-2987 instead of waiting for email.',
