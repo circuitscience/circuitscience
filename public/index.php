@@ -304,14 +304,14 @@ if ($reviews === []) {
 
     <section class="property-care" aria-labelledby="property-care-title">
       <div class="wrap property-care__inner">
-        <div class="property-care__label"><span>Electrical plus property repair</span></div>
         <div class="property-care__copy">
-          <h2 id="property-care-title">And while we’re there…</h2>
-          <p>Some projects need more than an electrician. Circuit Science can also take care of practical handyman and property-maintenance work—without bringing another contractor into the job.</p>
+          <h2 id="property-care-title">Beyond Electrical</h2>
+          <p>For your convenience, we also offer select handyman and general property maintenance services for homeowners and businesses.</p>
           <ul aria-label="Property maintenance services">
-            <li>Drywall repairs</li><li>Painting &amp; touch-ups</li><li>Trim, doors &amp; locksets</li>
-            <li>Fixture mounting</li><li>Minor plumbing repairs</li><li>Furniture assembly</li>
+            <li>Minor drywall repairs</li><li>Painting &amp; touch-ups</li><li>Doors, trim &amp; hardware</li>
+            <li>Shelving &amp; fixture mounting</li><li>Minor plumbing repairs</li><li>General building repairs</li>
           </ul>
+          <p class="property-care__note">Available by arrangement. <a href="?service=maintenance#estimate-form">Enquire about additional services</a>.</p>
         </div>
       </div>
     </section>
@@ -348,6 +348,13 @@ if ($reviews === []) {
               <label><input type="radio" name="property" value="Healthcare"><span>Healthcare</span></label>
             </div>
           </fieldset>
+          <label>Service requested
+            <select name="service">
+              <option value="Electrical" <?= ($_GET['service'] ?? '') !== 'maintenance' ? 'selected' : '' ?>>Electrical services</option>
+              <option value="Property maintenance" <?= ($_GET['service'] ?? '') === 'maintenance' ? 'selected' : '' ?>>Property maintenance / handyman services</option>
+              <option value="Both">Electrical and property maintenance</option>
+            </select>
+          </label>
           <label>What do you need?<textarea name="details" rows="5" placeholder="Describe the issue or project, its location and preferred timing." required></textarea></label>
           <p class="field-hint">You can include related property repairs in the same request.</p>
           <label>Photographs or documents <span class="optional">Optional</span><input name="attachments[]" type="file" accept="image/gif,image/jpeg,image/png,image/webp,application/pdf" multiple></label>
